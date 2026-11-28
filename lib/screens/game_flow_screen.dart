@@ -14,6 +14,7 @@ class GameFlowScreen extends StatefulWidget {
 
 class _GameFlowScreenState extends State<GameFlowScreen> {
   bool _revealed = false;
+  int _revealCycle = 0;
   int? _selectedTarget;
   final _guessController = TextEditingController();
 
@@ -53,93 +54,155 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
     final player = service.state.players[index];
     return Scaffold(
       appBar: AppBar(
-        title: Text('Carte ${index + 1} / ${service.state.players.length}'),
+        leading: const Icon(Icons.folder_special_rounded, color: AppTheme.gold),
+        title: Text('Dossier • ${index + 1}/${service.state.players.length}'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const Spacer(),
-            Text(
-              'Passe le téléphone à',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 10),
-            Text(
-              player.name,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 34),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 400),
-              child: _revealed
-                  ? Container(
-                      key: const ValueKey('secret'),
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 34,
-                        horizontal: 20,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
-                        gradient: LinearGradient(
-                          colors: _roleColors(player.role),
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            player.roleLabel,
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            player.secretWord ?? 'Aucun mot secret',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 20),
-                          ),
-                        ],
-                      ),
-                    )
-                  : Container(
-                      key: const ValueKey('hidden'),
-                      width: double.infinity,
-                      height: 190,
-                      decoration: BoxDecoration(
-                        color: AppTheme.card,
-                        borderRadius: BorderRadius.circular(28),
-                        border: Border.all(color: AppTheme.violet),
-                      ),
-                      child: const Icon(
-                        Icons.lock_rounded,
-                        size: 64,
-                        color: AppTheme.violet,
-                      ),
-                    ),
-            ),
-            const Spacer(),
-            ElevatedButton(
-              onPressed: () {
-                if (!_revealed) {
-                  setState(() => _revealed = true);
-                } else {
-                  setState(() => _revealed = false);
-                  service.nextReveal();
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-                backgroundColor: AppTheme.violet,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 8),
+              LinearProgressIndicator(
+                value: (index + 1) / service.state.players.length,
+                minHeight: 5,
+                borderRadius: BorderRadius.circular(8),
+                backgroundColor: AppTheme.line,
+                color: AppTheme.gold,
+              ),
+              const SizedBox(height: 28),
+              const Icon(
+                Icons.phonelink_lock_rounded,
+                color: AppTheme.accent,
+                size: 30,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'PASSE LE DOSSIER À',
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: AppTheme.gold,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              child: Text(_revealed ? 'Masquer et passer' : 'Révéler mon rôle'),
-            ),
-          ],
+              const SizedBox(height: 10),
+              Text(
+                player.name,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 34),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 400),
+                child: _revealed
+                    ? Container(
+                        key: ValueKey('secret-${player.id}-$_revealCycle'),
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 34,
+                          horizontal: 20,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(28),
+                          gradient: LinearGradient(
+                            colors: _roleColors(player.role),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: .18),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                _roleIcon(player.role),
+                                size: 32,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              player.roleLabel,
+                              style: const TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              player.secretWord ?? 'Aucun mot secret',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 20),
+                            ),
+                          ],
+                        ),
+                      )
+                    : Container(
+                        key: ValueKey('hidden-${player.id}-$_revealCycle'),
+                        width: double.infinity,
+                        height: 190,
+                        decoration: BoxDecoration(
+                          color: AppTheme.card,
+                          borderRadius: BorderRadius.circular(28),
+                          border: Border.all(color: AppTheme.violet),
+                        ),
+                        child: const Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.lock_person_rounded,
+                              size: 58,
+                              color: AppTheme.accent,
+                            ),
+                            SizedBox(height: 12),
+                            Text(
+                              'DOSSIER SCELLÉ',
+                              style: TextStyle(
+                                color: AppTheme.gold,
+                                letterSpacing: 2,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+              ),
+              const SizedBox(height: 28),
+              ElevatedButton(
+                onPressed: () {
+                  if (!_revealed) {
+                    setState(() {
+                      _revealed = true;
+                      _revealCycle++;
+                    });
+                  } else {
+                    setState(() {
+                      _revealed = false;
+                      _revealCycle++;
+                    });
+                    service.nextReveal();
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  backgroundColor: AppTheme.violet,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                child: Text(
+                  _revealed
+                      ? 'Masquer ma carte et passer au joueur suivant'
+                      : 'Révéler mon rôle',
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -157,6 +220,12 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
     PlayerRole.mrWhite => [AppTheme.gold.withValues(alpha: .55), AppTheme.card],
   };
 
+  IconData _roleIcon(PlayerRole role) => switch (role) {
+    PlayerRole.civilian => Icons.groups_rounded,
+    PlayerRole.undercover => Icons.person_search_rounded,
+    PlayerRole.mrWhite => Icons.visibility_off_rounded,
+  };
+
   Widget _description(BuildContext context, GameService service) {
     final alive = service.state.players.where((p) => p.isAlive).toList();
     final current = alive.isEmpty
@@ -164,7 +233,8 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
         : alive[service.state.descriptionIndex.clamp(0, alive.length - 1)];
     return Scaffold(
       appBar: AppBar(
-        title: Text('Tour ${service.state.currentRound}'),
+        leading: const Icon(Icons.record_voice_over_rounded),
+        title: Text('Tour ${service.state.currentRound} • Indices'),
         centerTitle: true,
       ),
       body: Padding(
@@ -179,12 +249,39 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               borderRadius: BorderRadius.circular(10),
               color: AppTheme.cyan,
             ),
-            const SizedBox(height: 42),
-            const Text('C’est au tour de', style: TextStyle(fontSize: 16)),
-            const SizedBox(height: 10),
-            Text(
-              current?.name ?? '',
-              style: Theme.of(context).textTheme.headlineMedium,
+            const SizedBox(height: 28),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 18),
+              decoration: BoxDecoration(
+                color: AppTheme.card,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppTheme.line),
+              ),
+              child: Column(
+                children: [
+                  const Icon(
+                    Icons.record_voice_over_rounded,
+                    size: 38,
+                    color: AppTheme.accent,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'C’EST À TOI DE JOUER',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppTheme.gold,
+                      letterSpacing: 2,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    current?.name ?? '',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ],
+              ),
             ),
             const Spacer(),
             Text(
@@ -209,8 +306,8 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               ),
               child: Text(
                 service.state.descriptionIndex + 1 >= alive.length
-                    ? 'Passer à la discussion'
-                    : 'Indice donné',
+                    ? 'Terminer les indices et passer à la discussion'
+                    : 'Indice donné — passer à ${alive[service.state.descriptionIndex + 1].name}',
               ),
             ),
           ],
@@ -228,12 +325,43 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Tour ${service.state.currentRound}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppTheme.cyan),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: AppTheme.card,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: AppTheme.line),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.forum_rounded,
+                    color: AppTheme.accent,
+                    size: 30,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'INTERROGATOIRE • TOUR ${service.state.currentRound}',
+                          style: const TextStyle(
+                            color: AppTheme.gold,
+                            letterSpacing: 1.1,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text('${alive.length} agents encore en jeu'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Expanded(
               child: Wrap(
                 alignment: WrapAlignment.center,
@@ -242,6 +370,11 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                 children: alive
                     .map(
                       (p) => Chip(
+                        avatar: const Icon(
+                          Icons.person_outline_rounded,
+                          size: 16,
+                          color: AppTheme.accent,
+                        ),
                         label: Text(p.name),
                         backgroundColor: AppTheme.card,
                         side: BorderSide(
@@ -253,7 +386,10 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               ),
             ),
             ElevatedButton(
-              onPressed: service.toVoting,
+              onPressed: () {
+                setState(() => _selectedTarget = null);
+                service.toVoting();
+              },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
                 backgroundColor: AppTheme.coral,
@@ -261,7 +397,7 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                   borderRadius: BorderRadius.circular(18),
                 ),
               ),
-              child: const Text('Passer au vote'),
+              child: const Text('Terminer la discussion et ouvrir le vote'),
             ),
           ],
         ),
@@ -271,74 +407,91 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
 
   Widget _voting(BuildContext context, GameService service) {
     final alive = service.state.players.where((p) => p.isAlive).toList();
-    final candidates = service.isTieRound
-        ? alive
-              .where(
-                (p) => service.state.eliminatedTieCandidates.contains(p.id),
-              )
-              .toList()
-        : alive;
-    final voter = service.state.players.firstWhere(
-      (p) => p.id == service.state.currentPlayerIndex,
-    );
+    final selected = _selectedTarget == null
+        ? null
+        : service.state.players.firstWhere((p) => p.id == _selectedTarget);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(service.isTieRound ? 'Vote de départage' : 'Vote'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Vote du groupe'), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${voter.name}, choisis un joueur',
+              'Qui le groupe décide-t-il d’éliminer ?',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            const Text(
+              'Discutez et choisissez ensemble, puis touchez le nom de la personne.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white70),
+            ),
+            const SizedBox(height: 18),
             Expanded(
               child: GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.35,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.18,
                 ),
-                itemCount: candidates.length,
+                itemCount: alive.length,
                 itemBuilder: (_, index) {
-                  final player = candidates[index];
-                  final disabled = player.id == voter.id;
+                  final player = alive[index];
                   final selected = _selectedTarget == player.id;
                   return InkWell(
-                    onTap: disabled
-                        ? null
-                        : () => setState(() => _selectedTarget = player.id),
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: () => setState(() => _selectedTarget = player.id),
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
+                      duration: const Duration(milliseconds: 220),
                       decoration: BoxDecoration(
-                        color: selected ? AppTheme.violet : AppTheme.card,
+                        color: selected
+                            ? AppTheme.panelHighlight
+                            : AppTheme.card,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: disabled
-                              ? Colors.grey.shade800
-                              : AppTheme.violet,
+                          color: selected ? AppTheme.gold : AppTheme.line,
+                          width: selected ? 2 : 1,
                         ),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.person_rounded,
-                            size: 36,
-                            color: disabled ? Colors.grey : Colors.white,
+                          CircleAvatar(
+                            radius: 25,
+                            backgroundColor: selected
+                                ? AppTheme.gold
+                                : AppTheme.accent.withValues(alpha: .14),
+                            child: Text(
+                              player.name.isEmpty
+                                  ? '?'
+                                  : player.name.substring(0, 1).toUpperCase(),
+                              style: TextStyle(
+                                color: selected
+                                    ? AppTheme.ink
+                                    : AppTheme.accent,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 20,
+                              ),
+                            ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 10),
                           Text(
                             player.name,
                             textAlign: TextAlign.center,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            selected
+                                ? 'CIBLE SÉLECTIONNÉE'
+                                : 'TOUCHER POUR CHOISIR',
                             style: TextStyle(
-                              color: disabled ? Colors.grey : Colors.white,
+                              fontSize: 9,
+                              letterSpacing: 1,
+                              color: selected ? AppTheme.gold : Colors.white54,
                             ),
                           ),
                         ],
@@ -349,25 +502,26 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               ),
             ),
             ElevatedButton(
-              onPressed: _selectedTarget == null
+              onPressed: selected == null
                   ? null
                   : () {
-                      final target = _selectedTarget!;
+                      service.eliminateByGroupVote(selected.id);
                       setState(() => _selectedTarget = null);
-                      if (service.isTieRound) {
-                        service.recordTieVote(target);
-                      } else {
-                        service.recordVote(target);
-                      }
                     },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
-                backgroundColor: AppTheme.coral,
+                backgroundColor: AppTheme.gold,
+                foregroundColor: AppTheme.ink,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(18),
                 ),
               ),
-              child: const Text('Valider mon vote'),
+              child: Text(
+                selected == null
+                    ? 'Sélectionne un joueur'
+                    : 'Éliminer ${selected.name} et révéler son rôle',
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),
@@ -391,18 +545,15 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
-                  'Égalité persistante',
+                  'Aucune élimination',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Personne n’est éliminé pour ce tour.',
-                  textAlign: TextAlign.center,
-                ),
+                const Text('Le vote du groupe n’a désigné personne.'),
                 const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: service.continueAfterElimination,
-                  child: const Text('Continuer'),
+                  child: const Text('Reprendre les indices'),
                 ),
               ],
             ),
@@ -417,23 +568,64 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.visibility_rounded,
-              size: 74,
-              color: AppTheme.coral,
-            ),
-            const SizedBox(height: 18),
-            Text(
-              eliminated.name,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              eliminated.roleLabel,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: _roleColors(eliminated.role).first,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: AppTheme.card,
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(color: AppTheme.coral.withValues(alpha: .5)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.coral.withValues(alpha: .08),
+                    blurRadius: 28,
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 76,
+                    height: 76,
+                    decoration: BoxDecoration(
+                      color: AppTheme.coral.withValues(alpha: .12),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppTheme.coral.withValues(alpha: .35),
+                      ),
+                    ),
+                    child: Icon(
+                      _roleIcon(eliminated.role),
+                      size: 38,
+                      color: AppTheme.coral,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'SUSPECT IDENTIFIÉ',
+                    style: TextStyle(
+                      color: AppTheme.gold,
+                      letterSpacing: 2,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    eliminated.name,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    eliminated.roleLabel,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: _roleColors(eliminated.role).first,
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 34),
@@ -451,8 +643,8 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               ),
               child: Text(
                 eliminated.role == PlayerRole.mrWhite
-                    ? 'Mr. White tente sa chance'
-                    : 'Continuer',
+                    ? 'Deviner le mot des Civils'
+                    : 'Voir si la partie continue',
               ),
             ),
           ],
@@ -479,23 +671,26 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
             TextField(
               controller: _guessController,
               textAlign: TextAlign.center,
+              onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(hintText: 'Votre réponse'),
             ),
             const SizedBox(height: 18),
             ElevatedButton(
-              onPressed: () => service.submitWhiteGuess(_guessController.text),
+              onPressed: _guessController.text.trim().isEmpty
+                  ? null
+                  : () => service.submitWhiteGuess(_guessController.text),
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
                 backgroundColor: AppTheme.gold,
                 foregroundColor: AppTheme.ink,
               ),
-              child: const Text('Valider la devinette'),
+              child: const Text('Valider ma réponse'),
             ),
             TextButton(
               onPressed: () {
                 service.abandonWhiteGuess();
               },
-              child: const Text('Abandonner'),
+              child: const Text('Ne pas deviner et reprendre la partie'),
             ),
           ],
         ),
@@ -507,18 +702,29 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
     final winner = service.state.winnerTeam ?? 'Civils';
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
               const Icon(
-                Icons.emoji_events_rounded,
+                Icons.workspace_premium_rounded,
                 size: 88,
                 color: AppTheme.gold,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
+              const Text(
+                'AFFAIRE RÉSOLUE',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppTheme.gold,
+                  letterSpacing: 3,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 10),
               Text(
                 'Victoire',
                 textAlign: TextAlign.center,
@@ -548,20 +754,28 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              Expanded(
-                child: ListView(
-                  children: service.state.players
-                      .map(
-                        (p) => ListTile(
-                          leading: Icon(
-                            p.isAlive ? Icons.person : Icons.person_off,
-                            color: p.isAlive ? AppTheme.cyan : Colors.grey,
-                          ),
-                          title: Text(p.name),
-                          trailing: Text(p.roleLabel),
-                        ),
-                      )
-                      .toList(),
+              ...service.state.players.map(
+                (p) => Card(
+                  margin: const EdgeInsets.only(bottom: 6),
+                  child: ListTile(
+                    dense: true,
+                    leading: Icon(
+                      p.isAlive ? Icons.person : Icons.person_off,
+                      color: p.isAlive ? AppTheme.cyan : Colors.grey,
+                    ),
+                    title: Text(
+                      p.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: Text(
+                      p.roleLabel,
+                      style: const TextStyle(
+                        color: AppTheme.gold,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 ),
               ),
               ElevatedButton(

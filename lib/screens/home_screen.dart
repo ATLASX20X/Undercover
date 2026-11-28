@@ -18,85 +18,174 @@ class HomeScreen extends StatelessWidget {
     }
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: IconButton(
-                  tooltip: 'Paramètres',
-                  onPressed: () => _showRules(context),
-                  icon: const Icon(Icons.tune_rounded),
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        tooltip: 'Paramètres',
+                        onPressed: () => _showRules(context),
+                        icon: const Icon(Icons.tune_rounded),
+                      ),
+                    ),
+                    Container(
+                      height: 220,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: AppTheme.line),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF1C2735), AppTheme.ink],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.violet.withValues(alpha: .12),
+                            blurRadius: 38,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned(
+                            right: -25,
+                            bottom: -50,
+                            child: Icon(
+                              Icons.manage_search_rounded,
+                              size: 210,
+                              color: Colors.white.withValues(alpha: .035),
+                            ),
+                          ),
+                          const Positioned(
+                            top: 16,
+                            left: 18,
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.circle,
+                                  size: 8,
+                                  color: AppTheme.coral,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'AFFAIRE N°001  /  CLASSÉE CONFIDENTIELLE',
+                                  style: TextStyle(
+                                    color: Colors.white60,
+                                    fontSize: 9,
+                                    letterSpacing: 1.1,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 104,
+                                height: 104,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.ink,
+                                  borderRadius: BorderRadius.circular(26),
+                                  border: Border.all(
+                                    color: AppTheme.gold.withValues(alpha: .35),
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppTheme.accent.withValues(
+                                        alpha: .12,
+                                      ),
+                                      blurRadius: 24,
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(25),
+                                  child: Image.asset(
+                                    'assets/app_icon.png',
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                'LE DOSSIER EST OUVERT',
+                                style: Theme.of(context).textTheme.labelSmall
+                                    ?.copyWith(
+                                      color: AppTheme.gold,
+                                      letterSpacing: 3,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    Text(
+                      'UNDERCOVER',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineLarge
+                          ?.copyWith(
+                            fontSize: 32,
+                            letterSpacing: 5,
+                            color: Colors.white,
+                          ),
+                    ),
+                    Text(
+                      'BLUFF  •  DÉDUCTION  •  SUSPENSE',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        letterSpacing: 1.4,
+                        color: AppTheme.accent,
+                      ),
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const SetupScreen(),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.violet,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(58),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      child: const Text('Lancer une partie'),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () => _showRules(context),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                        side: const BorderSide(color: AppTheme.card),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      child: const Text('Règles du jeu'),
+                    ),
+                  ],
                 ),
               ),
-              const Spacer(),
-              Container(
-                height: 190,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  gradient: RadialGradient(
-                    colors: [
-                      AppTheme.violet.withValues(alpha: .42),
-                      AppTheme.ink,
-                    ],
-                  ),
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.visibility_off_rounded,
-                    size: 94,
-                    color: AppTheme.cyan,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'OMBRE',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineLarge
-                    ?.copyWith(letterSpacing: 8, color: Colors.white),
-              ),
-              Text(
-                '& MOTS',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(letterSpacing: 10, color: AppTheme.violet),
-              ),
-              const Spacer(),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SetupScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.violet,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(58),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                child: const Text(
-                  'Nouvelle partie',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                ),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => _showRules(context),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  side: const BorderSide(color: AppTheme.card),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                child: const Text('Règles du jeu'),
-              ),
-            ],
+            ),
           ),
         ),
       ),

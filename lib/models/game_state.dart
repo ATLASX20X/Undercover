@@ -24,7 +24,5 @@ class GameState {
   int? eliminatedId;
   String? winnerTeam;
   final List<Player> players = [];
-  final Map<int, int> votes = {};
   final List<int> eliminatedPlayers = [];
-  final List<int> eliminatedTieCandidates = [];
 }

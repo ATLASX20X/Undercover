@@ -43,24 +43,70 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
       appBar: AppBar(title: const Text('Qui joue ?'), centerTitle: true),
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
-        itemCount: controllers.length,
-        itemBuilder: (context, index) => Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: TextField(
-            controller: controllers[index],
-            decoration: InputDecoration(
-              labelText: 'Joueur ${index + 1}',
-              prefixIcon: CircleAvatar(
-                radius: 10,
-                backgroundColor: AppTheme.violet.withValues(alpha: .3),
-                child: Text(
-                  '${index + 1}',
-                  style: const TextStyle(fontSize: 12),
+        itemCount: controllers.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Card(
+              margin: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppTheme.violet.withValues(alpha: .14),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(
+                        Icons.badge_rounded,
+                        color: AppTheme.gold,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'FICHES DES JOUEURS',
+                            style: TextStyle(
+                              color: AppTheme.gold,
+                              letterSpacing: 1.4,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text('${controllers.length} agents à identifier'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+          final playerIndex = index - 1;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: TextField(
+              controller: controllers[playerIndex],
+              decoration: InputDecoration(
+                labelText: 'Joueur ${playerIndex + 1}',
+                prefixIcon: CircleAvatar(
+                  radius: 10,
+                  backgroundColor: AppTheme.violet.withValues(alpha: .3),
+                  child: Text(
+                    '${playerIndex + 1}',
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

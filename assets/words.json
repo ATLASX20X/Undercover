@@ -1,14 +1,3002 @@
 [
-  {"civilianWord":"Chocolat","undercoverWord":"Bonbon","category":"Nourriture","difficulty":"Facile"},
-  {"civilianWord":"Chat","undercoverWord":"Chien","category":"Animaux","difficulty":"Facile"},
-  {"civilianWord":"Avion","undercoverWord":"Fusée","category":"Transport","difficulty":"Moyenne"},
-  {"civilianWord":"Médecin","undercoverWord":"Infirmier","category":"Métiers","difficulty":"Moyenne"},
-  {"civilianWord":"Football","undercoverWord":"Rugby","category":"Sports","difficulty":"Moyenne"},
-  {"civilianWord":"Paris","undercoverWord":"Londres","category":"Pays et villes","difficulty":"Moyenne"},
-  {"civilianWord":"Smartphone","undercoverWord":"Tablette","category":"Technologie","difficulty":"Facile"},
-  {"civilianWord":"Plage","undercoverWord":"Piscine","category":"Nature","difficulty":"Facile"},
-  {"civilianWord":"Roman","undercoverWord":"Nouvelle","category":"Culture générale","difficulty":"Difficile"},
-  {"civilianWord":"Cinéma","undercoverWord":"Théâtre","category":"Films et séries","difficulty":"Moyenne"},
-  {"civilianWord":"Tableau","undercoverWord":"Affiche","category":"Objets","difficulty":"Difficile"},
-  {"civilianWord":"Lycee","undercoverWord":"Université","category":"Ecole et études","difficulty":"Moyenne"}
+  {
+    "civilianWord": "Pizza",
+    "undercoverWord": "Quiche",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Hamburger",
+    "undercoverWord": "Cheeseburger",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Frites",
+    "undercoverWord": "Potatoes",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Crêpe",
+    "undercoverWord": "Gaufre",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Glace",
+    "undercoverWord": "Sorbet",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pâtes",
+    "undercoverWord": "Riz",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pain",
+    "undercoverWord": "Baguette",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Confiture",
+    "undercoverWord": "Miel",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Yaourt",
+    "undercoverWord": "Fromage blanc",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sushi",
+    "undercoverWord": "Makis",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Croissant",
+    "undercoverWord": "Pain au chocolat",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Café",
+    "undercoverWord": "Thé",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Limonade",
+    "undercoverWord": "Soda",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jus d'orange",
+    "undercoverWord": "Jus de pomme",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Eau plate",
+    "undercoverWord": "Eau gazeuse",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chocolat chaud",
+    "undercoverWord": "Cappuccino",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sirop",
+    "undercoverWord": "Jus de fruit",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lait",
+    "undercoverWord": "Lait végétal",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Smoothie",
+    "undercoverWord": "Milkshake",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Expresso",
+    "undercoverWord": "Café allongé",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lion",
+    "undercoverWord": "Tigre",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Loup",
+    "undercoverWord": "Renard",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Éléphant",
+    "undercoverWord": "Rhinocéros",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Dauphin",
+    "undercoverWord": "Requin",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Aigle",
+    "undercoverWord": "Faucon",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lapin",
+    "undercoverWord": "Lièvre",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cheval",
+    "undercoverWord": "Âne",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mouton",
+    "undercoverWord": "Chèvre",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Canard",
+    "undercoverWord": "Oie",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Papillon",
+    "undercoverWord": "Libellule",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Crocodile",
+    "undercoverWord": "Alligator",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Panda",
+    "undercoverWord": "Koala",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Montagne",
+    "undercoverWord": "Colline",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rivière",
+    "undercoverWord": "Fleuve",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Forêt",
+    "undercoverWord": "Jungle",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Désert",
+    "undercoverWord": "Savane",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lac",
+    "undercoverWord": "Étang",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cascade",
+    "undercoverWord": "Chute d'eau",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mer",
+    "undercoverWord": "Océan",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Neige",
+    "undercoverWord": "Grêle",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Orage",
+    "undercoverWord": "Tempête",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Grotte",
+    "undercoverWord": "Caverne",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Train",
+    "undercoverWord": "Métro",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Vélo",
+    "undercoverWord": "Trottinette",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Voiture",
+    "undercoverWord": "Camionnette",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bateau",
+    "undercoverWord": "Sous-marin",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Moto",
+    "undercoverWord": "Scooter",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Camion",
+    "undercoverWord": "Tracteur",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "TGV",
+    "undercoverWord": "Train régional",
+    "category": "Transport",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pompier",
+    "undercoverWord": "Policier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Avocat",
+    "undercoverWord": "Juge",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Professeur",
+    "undercoverWord": "Éducateur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Boulanger",
+    "undercoverWord": "Pâtissier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Architecte",
+    "undercoverWord": "Ingénieur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vétérinaire",
+    "undercoverWord": "Médecin",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pilote",
+    "undercoverWord": "Steward",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Acteur",
+    "undercoverWord": "Réalisateur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Coiffeur",
+    "undercoverWord": "Barbier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Journaliste",
+    "undercoverWord": "Écrivain",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Plombier",
+    "undercoverWord": "Électricien",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Tennis",
+    "undercoverWord": "Badminton",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Basket-ball",
+    "undercoverWord": "Handball",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Natation",
+    "undercoverWord": "Plongeon",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ski",
+    "undercoverWord": "Snowboard",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Judo",
+    "undercoverWord": "Karaté",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Golf",
+    "undercoverWord": "Mini-golf",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Volley-ball",
+    "undercoverWord": "Beach-volley",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Formule 1",
+    "undercoverWord": "Rallye",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Patinage",
+    "undercoverWord": "Hockey sur glace",
+    "category": "Sports",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rome",
+    "undercoverWord": "Athènes",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Madrid",
+    "undercoverWord": "Barcelone",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Berlin",
+    "undercoverWord": "Munich",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Tokyo",
+    "undercoverWord": "Séoul",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "New York",
+    "undercoverWord": "Los Angeles",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Genève",
+    "undercoverWord": "Lausanne",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Marseille",
+    "undercoverWord": "Lyon",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Montréal",
+    "undercoverWord": "Québec",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Lisbonne",
+    "undercoverWord": "Porto",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Le Caire",
+    "undercoverWord": "Marrakech",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Brésil",
+    "undercoverWord": "Argentine",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Norvège",
+    "undercoverWord": "Suède",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Ordinateur",
+    "undercoverWord": "Console",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Clavier",
+    "undercoverWord": "Souris",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Internet",
+    "undercoverWord": "Wi-Fi",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Écran",
+    "undercoverWord": "Moniteur",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Application",
+    "undercoverWord": "Logiciel",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Robot",
+    "undercoverWord": "Drone",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Imprimante",
+    "undercoverWord": "Scanner",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Casque audio",
+    "undercoverWord": "Écouteurs",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Disque dur",
+    "undercoverWord": "Clé USB",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Manette",
+    "undercoverWord": "Joystick",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Stylo",
+    "undercoverWord": "Crayon",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Montre",
+    "undercoverWord": "Réveil",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lampe",
+    "undercoverWord": "Bougie",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Canapé",
+    "undercoverWord": "Fauteuil",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Valise",
+    "undercoverWord": "Sac à dos",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Miroir",
+    "undercoverWord": "Vitre",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Parapluie",
+    "undercoverWord": "Parasol",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Oreiller",
+    "undercoverWord": "Coussin",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Fourchette",
+    "undercoverWord": "Cuillère",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tasse",
+    "undercoverWord": "Mug",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Porte",
+    "undercoverWord": "Fenêtre",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mathématiques",
+    "undercoverWord": "Physique",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Chimie",
+    "undercoverWord": "Biologie",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Histoire",
+    "undercoverWord": "Géographie",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Devoir",
+    "undercoverWord": "Exercice",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cahier",
+    "undercoverWord": "Classeur",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Baccalauréat",
+    "undercoverWord": "Brevet",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Étudiant",
+    "undercoverWord": "Lycéen",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cours",
+    "undercoverWord": "Conférence",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Comédie",
+    "undercoverWord": "Parodie",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Science-fiction",
+    "undercoverWord": "Fantastique",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Documentaire",
+    "undercoverWord": "Reportage",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Épisode",
+    "undercoverWord": "Saison",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Acteur",
+    "undercoverWord": "Cascadeur",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cinéma",
+    "undercoverWord": "Plateforme de streaming",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Dessin animé",
+    "undercoverWord": "Anime",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Super-héros",
+    "undercoverWord": "Justicier",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pirate",
+    "undercoverWord": "Corsaire",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Piano",
+    "undercoverWord": "Synthétiseur",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Guitare",
+    "undercoverWord": "Basse",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Batterie",
+    "undercoverWord": "Percussions",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rap",
+    "undercoverWord": "Hip-hop",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rock",
+    "undercoverWord": "Métal",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jazz",
+    "undercoverWord": "Blues",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chanson",
+    "undercoverWord": "Mélodie",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Concert",
+    "undercoverWord": "Festival",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Microphone",
+    "undercoverWord": "Mégaphone",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Orchestre",
+    "undercoverWord": "Groupe",
+    "category": "Musique",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pantalon",
+    "undercoverWord": "Jean",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pull",
+    "undercoverWord": "Sweat-shirt",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chemise",
+    "undercoverWord": "T-shirt",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Manteau",
+    "undercoverWord": "Veste",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Baskets",
+    "undercoverWord": "Chaussures",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Écharpe",
+    "undercoverWord": "Foulard",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bonnet",
+    "undercoverWord": "Casquette",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Robe",
+    "undercoverWord": "Jupe",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Gants",
+    "undercoverWord": "Moufles",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Costume",
+    "undercoverWord": "Smoking",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Maillot de bain",
+    "undercoverWord": "Short de bain",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pyjama",
+    "undercoverWord": "Peignoir",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cuisine",
+    "undercoverWord": "Salle à manger",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chambre",
+    "undercoverWord": "Salon",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Douche",
+    "undercoverWord": "Baignoire",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Réfrigérateur",
+    "undercoverWord": "Congélateur",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Four",
+    "undercoverWord": "Micro-ondes",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Balcon",
+    "undercoverWord": "Terrasse",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jardin",
+    "undercoverWord": "Potager",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Escalier",
+    "undercoverWord": "Échelle",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Aspirateur",
+    "undercoverWord": "Balai",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lave-linge",
+    "undercoverWord": "Lave-vaisselle",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Garage",
+    "undercoverWord": "Cave",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tapis",
+    "undercoverWord": "Moquette",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cœur",
+    "undercoverWord": "Poumon",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Main",
+    "undercoverWord": "Pied",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Bras",
+    "undercoverWord": "Jambe",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Œil",
+    "undercoverWord": "Oreille",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Rhume",
+    "undercoverWord": "Grippe",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vaccin",
+    "undercoverWord": "Médicament",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Sommeil",
+    "undercoverWord": "Sieste",
+    "category": "Corps et santé",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Échecs",
+    "undercoverWord": "Dames",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Puzzle",
+    "undercoverWord": "Casse-tête",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Escape game",
+    "undercoverWord": "Jeu de piste",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Camping",
+    "undercoverWord": "Randonnée",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pêche",
+    "undercoverWord": "Chasse",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jardinage",
+    "undercoverWord": "Bricolage",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Photographie",
+    "undercoverWord": "Dessin",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lecture",
+    "undercoverWord": "Écriture",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jeux vidéo",
+    "undercoverWord": "Jeux de société",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Karaoké",
+    "undercoverWord": "Blind test",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bowling",
+    "undercoverWord": "Billard",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Parc d'attractions",
+    "undercoverWord": "Parc aquatique",
+    "category": "Loisirs",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Soleil",
+    "undercoverWord": "Lune",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pluie",
+    "undercoverWord": "Bruine",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Brouillard",
+    "undercoverWord": "Brume",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vent",
+    "undercoverWord": "Tempête",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Canicule",
+    "undercoverWord": "Sécheresse",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Gel",
+    "undercoverWord": "Verglas",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Printemps",
+    "undercoverWord": "Automne",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Été",
+    "undercoverWord": "Hiver",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Aube",
+    "undercoverWord": "Crépuscule",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Midi",
+    "undercoverWord": "Minuit",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Calendrier",
+    "undercoverWord": "Agenda",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Minute",
+    "undercoverWord": "Seconde",
+    "category": "Météo et temps",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Dragon",
+    "undercoverWord": "Dinosaure",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vampire",
+    "undercoverWord": "Loup-garou",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Fantôme",
+    "undercoverWord": "Esprit",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Magicien",
+    "undercoverWord": "Sorcier",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Chevalier",
+    "undercoverWord": "Samouraï",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Roi",
+    "undercoverWord": "Empereur",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Détective",
+    "undercoverWord": "Espion",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Superman",
+    "undercoverWord": "Batman",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Sherlock Holmes",
+    "undercoverWord": "Hercule Poirot",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cléopâtre",
+    "undercoverWord": "Néfertiti",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Napoléon",
+    "undercoverWord": "César",
+    "category": "Mythes et personnages",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Hôtel",
+    "undercoverWord": "Auberge",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Passeport",
+    "undercoverWord": "Visa",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Aéroport",
+    "undercoverWord": "Gare",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Valise",
+    "undercoverWord": "Sac de voyage",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Croisière",
+    "undercoverWord": "Voyage organisé",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Guide touristique",
+    "undercoverWord": "Carte",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Souvenir",
+    "undercoverWord": "Carte postale",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Frontière",
+    "undercoverWord": "Douane",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Camping-car",
+    "undercoverWord": "Caravane",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chalet",
+    "undercoverWord": "Refuge",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Monument",
+    "undercoverWord": "Château",
+    "category": "Voyage",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rose",
+    "undercoverWord": "Tulipe",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Champignon",
+    "undercoverWord": "Mousse",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Herbe",
+    "undercoverWord": "Gazon",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pétale",
+    "undercoverWord": "Feuille",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Potager",
+    "undercoverWord": "Verger",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Bambou",
+    "undercoverWord": "Roseau",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Épine",
+    "undercoverWord": "Piquant",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Anniversaire",
+    "undercoverWord": "Mariage",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Réveil",
+    "undercoverWord": "Alarme",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Courses",
+    "undercoverWord": "Shopping",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Facture",
+    "undercoverWord": "Ticket de caisse",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Banque",
+    "undercoverWord": "Assurance",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Argent",
+    "undercoverWord": "Carte bancaire",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Voisin",
+    "undercoverWord": "Colocataire",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Vacances",
+    "undercoverWord": "Week-end",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rendez-vous",
+    "undercoverWord": "Réunion",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Message",
+    "undercoverWord": "E-mail",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Télévision",
+    "undercoverWord": "Radio",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Télétravail",
+    "undercoverWord": "Bureau",
+    "category": "Vie quotidienne",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chocolat",
+    "undercoverWord": "Bonbon",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chat",
+    "undercoverWord": "Chien",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Avion",
+    "undercoverWord": "Fusée",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Médecin",
+    "undercoverWord": "Infirmier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Football",
+    "undercoverWord": "Rugby",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Paris",
+    "undercoverWord": "Londres",
+    "category": "Pays et villes",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Smartphone",
+    "undercoverWord": "Tablette",
+    "category": "Technologie",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Plage",
+    "undercoverWord": "Piscine",
+    "category": "Nature",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cinéma",
+    "undercoverWord": "Théâtre",
+    "category": "Films et séries",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Lycée",
+    "undercoverWord": "Université",
+    "category": "École et études",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pomme",
+    "undercoverWord": "Poire",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Banane",
+    "undercoverWord": "Orange",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Fraise",
+    "undercoverWord": "Framboise",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cerise",
+    "undercoverWord": "Prune",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Raisin",
+    "undercoverWord": "Groseille",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pastèque",
+    "undercoverWord": "Melon",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pêche",
+    "undercoverWord": "Abricot",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Citron",
+    "undercoverWord": "Pamplemousse",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Carotte",
+    "undercoverWord": "Navet",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tomate",
+    "undercoverWord": "Poivron",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Concombre",
+    "undercoverWord": "Courgette",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pomme de terre",
+    "undercoverWord": "Patate douce",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Brocoli",
+    "undercoverWord": "Chou-fleur",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Salade",
+    "undercoverWord": "Épinards",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Maïs",
+    "undercoverWord": "Petits pois",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Oignon",
+    "undercoverWord": "Ail",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Poulet",
+    "undercoverWord": "Dinde",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bœuf",
+    "undercoverWord": "Veau",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jambon",
+    "undercoverWord": "Saucisson",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Steak",
+    "undercoverWord": "Escalope",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Saumon",
+    "undercoverWord": "Thon",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Crevette",
+    "undercoverWord": "Crabe",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Moule",
+    "undercoverWord": "Huître",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Œuf",
+    "undercoverWord": "Omelette",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Fromage",
+    "undercoverWord": "Yaourt",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chips",
+    "undercoverWord": "Pop-corn",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Biscuit",
+    "undercoverWord": "Gâteau",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bonbon",
+    "undercoverWord": "Sucette",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chocolat",
+    "undercoverWord": "Caramel",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Muffin",
+    "undercoverWord": "Cupcake",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tarte",
+    "undercoverWord": "Gâteau",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Beignet",
+    "undercoverWord": "Donut",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Moutarde",
+    "undercoverWord": "Ketchup",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mayonnaise",
+    "undercoverWord": "Sauce barbecue",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sel",
+    "undercoverWord": "Poivre",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Farine",
+    "undercoverWord": "Sucre",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Muesli",
+    "undercoverWord": "Céréales",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lasagnes",
+    "undercoverWord": "Gratin",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ravioli",
+    "undercoverWord": "Spaghetti",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Hot-dog",
+    "undercoverWord": "Hamburger",
+    "category": "Nourriture",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Eau",
+    "undercoverWord": "Lait",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Eau pétillante",
+    "undercoverWord": "Limonade",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jus de raisin",
+    "undercoverWord": "Jus d'ananas",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jus de pêche",
+    "undercoverWord": "Jus de tomate",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Thé",
+    "undercoverWord": "Infusion",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cacao",
+    "undercoverWord": "Chocolat chaud",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Coca-Cola",
+    "undercoverWord": "Limonade",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sirop de grenadine",
+    "undercoverWord": "Sirop de menthe",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Café au lait",
+    "undercoverWord": "Cappuccino",
+    "category": "Boissons",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Vache",
+    "undercoverWord": "Taureau",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cochon",
+    "undercoverWord": "Sanglier",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Poule",
+    "undercoverWord": "Coq",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Poussin",
+    "undercoverWord": "Caneton",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Zèbre",
+    "undercoverWord": "Girafe",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Singe",
+    "undercoverWord": "Gorille",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chameau",
+    "undercoverWord": "Dromadaire",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ours",
+    "undercoverWord": "Panda",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Léopard",
+    "undercoverWord": "Guépard",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Hippopotame",
+    "undercoverWord": "Rhinocéros",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Kangourou",
+    "undercoverWord": "Wallaby",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Écureuil",
+    "undercoverWord": "Hérisson",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Hibou",
+    "undercoverWord": "Chouette",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Perroquet",
+    "undercoverWord": "Perruche",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pingouin",
+    "undercoverWord": "Manchot",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Flamant rose",
+    "undercoverWord": "Cigogne",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mouette",
+    "undercoverWord": "Goéland",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Serpent",
+    "undercoverWord": "Lézard",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tortue",
+    "undercoverWord": "Escargot",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Grenouille",
+    "undercoverWord": "Crapaud",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Abeille",
+    "undercoverWord": "Guêpe",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Fourmi",
+    "undercoverWord": "Termite",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Coccinelle",
+    "undercoverWord": "Scarabée",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Moustique",
+    "undercoverWord": "Mouche",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Araignée",
+    "undercoverWord": "Scorpion",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pieuvre",
+    "undercoverWord": "Calamar",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Méduse",
+    "undercoverWord": "Étoile de mer",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Dauphin",
+    "undercoverWord": "Baleine",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Phoque",
+    "undercoverWord": "Otarie",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Morse",
+    "undercoverWord": "Phoque",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Âne",
+    "undercoverWord": "Mule",
+    "category": "Animaux",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sable",
+    "undercoverWord": "Terre",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pierre",
+    "undercoverWord": "Rocher",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Arbre",
+    "undercoverWord": "Arbuste",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Racine",
+    "undercoverWord": "Tronc",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Fleur",
+    "undercoverWord": "Herbe",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Nuage",
+    "undercoverWord": "Brouillard",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Arc-en-ciel",
+    "undercoverWord": "Éclair",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Ruisseau",
+    "undercoverWord": "Rivière",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Marais",
+    "undercoverWord": "Étang",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cascade",
+    "undercoverWord": "Rivière",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Glaçon",
+    "undercoverWord": "Neige",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Glace",
+    "undercoverWord": "Neige",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Lave",
+    "undercoverWord": "Cendre",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Feu",
+    "undercoverWord": "Fumée",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vent",
+    "undercoverWord": "Brise",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Soleil",
+    "undercoverWord": "Étoile",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Terre",
+    "undercoverWord": "Planète",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Champ",
+    "undercoverWord": "Prairie",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Forêt",
+    "undercoverWord": "Bois",
+    "category": "Nature",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Tournesol",
+    "undercoverWord": "Marguerite",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Coquelicot",
+    "undercoverWord": "Pâquerette",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Orchidée",
+    "undercoverWord": "Rose",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Palmier",
+    "undercoverWord": "Sapin",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pin",
+    "undercoverWord": "Sapin",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Citronnier",
+    "undercoverWord": "Pommier",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pot de fleurs",
+    "undercoverWord": "Jardinière",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Arrosoir",
+    "undercoverWord": "Tuyau d'arrosage",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pelle",
+    "undercoverWord": "Râteau",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Tondeuse",
+    "undercoverWord": "Tronçonneuse",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Terreau",
+    "undercoverWord": "Compost",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Feuille",
+    "undercoverWord": "Branche",
+    "category": "Nature et jardin",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Avion",
+    "undercoverWord": "Hélicoptère",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Tracteur",
+    "undercoverWord": "Moissonneuse",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Ambulance",
+    "undercoverWord": "Camion de pompiers",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Voiture de police",
+    "undercoverWord": "Taxi",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Camion poubelle",
+    "undercoverWord": "Camion de livraison",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Skateboard",
+    "undercoverWord": "Trottinette",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Rollers",
+    "undercoverWord": "Patins à glace",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vélo électrique",
+    "undercoverWord": "Vélo",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pédalo",
+    "undercoverWord": "Bateau",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Voilier",
+    "undercoverWord": "Bateau à moteur",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Canoë",
+    "undercoverWord": "Kayak",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Téléphérique",
+    "undercoverWord": "Télésiège",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Funiculaire",
+    "undercoverWord": "Téléphérique",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Train",
+    "undercoverWord": "TGV",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Métro",
+    "undercoverWord": "Tramway",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Moto",
+    "undercoverWord": "Quad",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Camion",
+    "undercoverWord": "Autocar",
+    "category": "Transport",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Boulanger",
+    "undercoverWord": "Boucher",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pompier",
+    "undercoverWord": "Ambulancier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Policier",
+    "undercoverWord": "Gendarme",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Facteur",
+    "undercoverWord": "Livreur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Cuisinier",
+    "undercoverWord": "Serveur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Fermier",
+    "undercoverWord": "Jardinier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Maçon",
+    "undercoverWord": "Menuisier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Peintre",
+    "undercoverWord": "Plâtrier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Coiffeur",
+    "undercoverWord": "Esthéticien",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Dentiste",
+    "undercoverWord": "Médecin",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Infirmier",
+    "undercoverWord": "Docteur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pilote",
+    "undercoverWord": "Astronaute",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Chanteur",
+    "undercoverWord": "Musicien",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Danseur",
+    "undercoverWord": "Acteur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vendeur",
+    "undercoverWord": "Caissier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Photographe",
+    "undercoverWord": "Cameraman",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Facteur",
+    "undercoverWord": "Éboueur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Bibliothécaire",
+    "undercoverWord": "Libraire",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Professeur",
+    "undercoverWord": "Directeur",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Vétérinaire",
+    "undercoverWord": "Soigneur animalier",
+    "category": "Métiers",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Football",
+    "undercoverWord": "Futsal",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Course à pied",
+    "undercoverWord": "Marathon",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Athlétisme",
+    "undercoverWord": "Gymnastique",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Ping-pong",
+    "undercoverWord": "Tennis",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Escrime",
+    "undercoverWord": "Karaté",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Équitation",
+    "undercoverWord": "Cyclisme",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Patin à roulettes",
+    "undercoverWord": "Patinage",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Saut à ski",
+    "undercoverWord": "Ski alpin",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Luge",
+    "undercoverWord": "Bobsleigh",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Surf",
+    "undercoverWord": "Bodyboard",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Voile",
+    "undercoverWord": "Aviron",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Canoë-kayak",
+    "undercoverWord": "Rafting",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Pétanque",
+    "undercoverWord": "Bowling",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Fléchettes",
+    "undercoverWord": "Tir à l'arc",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Danse",
+    "undercoverWord": "Zumba",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Yoga",
+    "undercoverWord": "Gymnastique",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Course automobile",
+    "undercoverWord": "Karting",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Haltérophilie",
+    "undercoverWord": "Musculation",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Baseball",
+    "undercoverWord": "Cricket",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Water-polo",
+    "undercoverWord": "Handball",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Football américain",
+    "undercoverWord": "Rugby",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Saut en hauteur",
+    "undercoverWord": "Saut en longueur",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Marche",
+    "undercoverWord": "Randonnée",
+    "category": "Sports",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Table",
+    "undercoverWord": "Chaise",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lit",
+    "undercoverWord": "Canapé",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Armoire",
+    "undercoverWord": "Commode",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bureau",
+    "undercoverWord": "Table",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Poubelle",
+    "undercoverWord": "Panier",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Télécommande",
+    "undercoverWord": "Manette",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Téléphone",
+    "undercoverWord": "Smartphone",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Appareil photo",
+    "undercoverWord": "Caméra",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lunettes",
+    "undercoverWord": "Lentilles",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Chapeau",
+    "undercoverWord": "Casque",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Brosse",
+    "undercoverWord": "Peigne",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Savon",
+    "undercoverWord": "Shampoing",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Serviette",
+    "undercoverWord": "Gant de toilette",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Brosse à dents",
+    "undercoverWord": "Dentifrice",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Verre",
+    "undercoverWord": "Bol",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Assiette",
+    "undercoverWord": "Plat",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Couteau",
+    "undercoverWord": "Fourchette",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Casserole",
+    "undercoverWord": "Poêle",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Marmite",
+    "undercoverWord": "Cocotte",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bouteille",
+    "undercoverWord": "Gourde",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Boîte",
+    "undercoverWord": "Carton",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cadenas",
+    "undercoverWord": "Serrure",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Clé",
+    "undercoverWord": "Badge",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Marteau",
+    "undercoverWord": "Tournevis",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Vis",
+    "undercoverWord": "Clou",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pinceau",
+    "undercoverWord": "Rouleau",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ruban adhésif",
+    "undercoverWord": "Colle",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Règle",
+    "undercoverWord": "Équerre",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Gomme",
+    "undercoverWord": "Taille-crayon",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Feutre",
+    "undercoverWord": "Marqueur",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Craie",
+    "undercoverWord": "Crayon",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Livre",
+    "undercoverWord": "Magazine",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Journal",
+    "undercoverWord": "Magazine",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bougie",
+    "undercoverWord": "Lampe torche",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Briquet",
+    "undercoverWord": "Allumettes",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Oreillette",
+    "undercoverWord": "Casque audio",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sac à main",
+    "undercoverWord": "Sac à dos",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Portefeuille",
+    "undercoverWord": "Porte-monnaie",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Parfum",
+    "undercoverWord": "Déodorant",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bague",
+    "undercoverWord": "Bracelet",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Collier",
+    "undercoverWord": "Boucles d'oreilles",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ballon",
+    "undercoverWord": "Balle",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cerf-volant",
+    "undercoverWord": "Ballon",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Jouet",
+    "undercoverWord": "Peluche",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Poupée",
+    "undercoverWord": "Figurine",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lego",
+    "undercoverWord": "Puzzle",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Corde",
+    "undercoverWord": "Chaîne",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Éponge",
+    "undercoverWord": "Chiffon",
+    "category": "Objets",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Salon",
+    "undercoverWord": "Salle à manger",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Grenier",
+    "undercoverWord": "Cave",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Toilettes",
+    "undercoverWord": "Salle de bains",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Lit superposé",
+    "undercoverWord": "Lit double",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Rideau",
+    "undercoverWord": "Volet",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tiroir",
+    "undercoverWord": "Placard",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cheminée",
+    "undercoverWord": "Radiateur",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ventilateur",
+    "undercoverWord": "Climatiseur",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Grille-pain",
+    "undercoverWord": "Bouilloire",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Mixeur",
+    "undercoverWord": "Robot de cuisine",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cafetière",
+    "undercoverWord": "Machine à thé",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sèche-cheveux",
+    "undercoverWord": "Fer à repasser",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Balai",
+    "undercoverWord": "Serpillière",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Paillasson",
+    "undercoverWord": "Tapis",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Oreiller",
+    "undercoverWord": "Couette",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Drap",
+    "undercoverWord": "Couverture",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Matelas",
+    "undercoverWord": "Sommier",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Évier",
+    "undercoverWord": "Lavabo",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Robinet",
+    "undercoverWord": "Pommeau de douche",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Porte-manteau",
+    "undercoverWord": "Cintre",
+    "category": "Maison",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Ordinateur portable",
+    "undercoverWord": "Ordinateur fixe",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Télévision",
+    "undercoverWord": "Écran",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Nintendo Switch",
+    "undercoverWord": "PlayStation",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Téléphone",
+    "undercoverWord": "Montre connectée",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Chargeur",
+    "undercoverWord": "Batterie externe",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Écouteurs",
+    "undercoverWord": "Enceinte",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Micro",
+    "undercoverWord": "Webcam",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Clé USB",
+    "undercoverWord": "Carte mémoire",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Imprimante",
+    "undercoverWord": "Photocopieuse",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "GPS",
+    "undercoverWord": "Boussole",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Drone",
+    "undercoverWord": "Hélicoptère télécommandé",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Ampoule",
+    "undercoverWord": "Lampe",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Wi-Fi",
+    "undercoverWord": "Bluetooth",
+    "category": "Technologie",
+    "difficulty": "Moyenne"
+  },
+  {
+    "civilianWord": "Chaussettes",
+    "undercoverWord": "Collants",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Bottes",
+    "undercoverWord": "Baskets",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Sandales",
+    "undercoverWord": "Tongs",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Short",
+    "undercoverWord": "Pantalon",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Legging",
+    "undercoverWord": "Jean",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Débardeur",
+    "undercoverWord": "T-shirt",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Gilet",
+    "undercoverWord": "Pull",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Imperméable",
+    "undercoverWord": "K-way",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Écharpe",
+    "undercoverWord": "Bonnet",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Cravate",
+    "undercoverWord": "Nœud papillon",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Tablier",
+    "undercoverWord": "Blouse",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Pyjama",
+    "undercoverWord": "Chemise de nuit",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  },
+  {
+    "civilianWord": "Robe",
+    "undercoverWord": "Salopette",
+    "category": "Vêtements",
+    "difficulty": "Facile"
+  }
 ]

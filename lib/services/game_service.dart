@@ -22,12 +22,8 @@ class GameService extends ChangeNotifier {
   WordPair? wordPair;
   final List<String> names = [];
   int _revealedIndex = 0;
-  int _votingIndex = 0;
-  bool _isTieRound = false;
 
   int get revealedIndex => _revealedIndex;
-  int get votingIndex => _votingIndex;
-  bool get isTieRound => _isTieRound;
   int get aliveCount => state.players.where((p) => p.isAlive).length;
 
   void setConfig(GameConfig value) {
@@ -79,11 +75,8 @@ class GameService extends ChangeNotifier {
     state.descriptionIndex = 0;
     state.eliminationCount = 0;
     state.eliminatedPlayers.clear();
-    state.votes.clear();
     state.winnerTeam = null;
     _revealedIndex = 0;
-    _votingIndex = 0;
-    _isTieRound = false;
     notifyListeners();
   }
 
@@ -121,84 +114,34 @@ class GameService extends ChangeNotifier {
   }
 
   void toVoting() {
-    state.phase = GamePhase.voting;
-    state.votes.clear();
-    for (final player in state.players) {
-      player.hasVoted = false;
+    if (aliveCount < 2) {
+      throw StateError('Il faut au moins deux joueurs vivants pour voter.');
     }
-    _votingIndex = 0;
-    _isTieRound = false;
-    final first = state.players.where((p) => p.isAlive).first;
-    state.currentPlayerIndex = first.id;
+    state.phase = GamePhase.voting;
     notifyListeners();
   }
 
-  void recordVote(int targetId) {
-    final voterId = state.currentPlayerIndex;
-    if (targetId == voterId) return;
-    state.votes[targetId] = (state.votes[targetId] ?? 0) + 1;
-
-    final alive = state.players.where((p) => p.isAlive).toList();
-    final aliveIndex = alive.indexWhere((p) => p.id == voterId);
-    if (aliveIndex + 1 < alive.length) {
-      state.currentPlayerIndex = alive[aliveIndex + 1].id;
-      notifyListeners();
-      return;
+  void eliminateByGroupVote(int targetId) {
+    if (state.phase != GamePhase.voting) {
+      throw StateError('Le vote n’est pas ouvert.');
     }
-    _finishVote();
-  }
-
-  void recordTieVote(int targetId) {
-    state.votes.clear();
-    state.votes[targetId] = 1;
-    _finishVote();
-  }
-
-  void _finishVote() {
-    var maxVotes = 0;
-    for (final count in state.votes.values) {
-      if (count > maxVotes) maxVotes = count;
+    final eliminated = state.players.firstWhere(
+      (player) => player.id == targetId,
+      orElse: () => throw ArgumentError.value(
+        targetId,
+        'targetId',
+        'Joueur introuvable.',
+      ),
+    );
+    if (!eliminated.isAlive) {
+      throw StateError('Ce joueur a déjà été éliminé.');
     }
-    final tied = state.votes.entries
-        .where((entry) => entry.value == maxVotes)
-        .map((entry) => entry.key)
-        .toList();
-
-    if (tied.length > 1 && !_isTieRound) {
-      state.eliminatedTieCandidates
-        ..clear()
-        ..addAll(tied);
-      _isTieRound = true;
-      state.phase = GamePhase.voting;
-      state.votes.clear();
-      final candidates = state.players
-          .where((p) => tied.contains(p.id) && p.isAlive)
-          .toList();
-      _votingIndex = 0;
-      state.currentPlayerIndex = candidates.first.id;
-      notifyListeners();
-      return;
-    }
-
-    if (tied.length > 1) {
-      state.phase = GamePhase.elimination;
-      state.eliminatedId = null;
-      state.eliminatedRole = null;
-      _isTieRound = false;
-      notifyListeners();
-      return;
-    }
-
-    if (tied.isEmpty) return;
-    final eliminated = state.players.firstWhere((p) => p.id == tied.first);
     eliminated.isAlive = false;
     state.eliminatedPlayers.add(eliminated.id);
     state.eliminatedId = eliminated.id;
     state.eliminatedRole = eliminated.role;
     state.eliminationCount++;
     state.phase = GamePhase.elimination;
-    _isTieRound = false;
-    state.eliminatedTieCandidates.clear();
     notifyListeners();
   }
 

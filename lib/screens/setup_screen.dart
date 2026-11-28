@@ -36,6 +36,48 @@ class _SetupScreenState extends State<SetupScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppTheme.violet.withValues(alpha: .14),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: const Icon(
+                      Icons.folder_copy_rounded,
+                      color: AppTheme.gold,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'NOUVEAU DOSSIER',
+                          style: TextStyle(
+                            color: AppTheme.gold,
+                            letterSpacing: 1.5,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text('Configurez votre enquête'),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, color: AppTheme.accent),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
           _section('Nombre de joueurs', '$players'),
           Slider(
             value: players.toDouble(),
@@ -51,11 +93,18 @@ class _SetupScreenState extends State<SetupScreen> {
               });
             },
           ),
-          _roleCounter('Civils', civilians, AppTheme.cyan, null),
+          _roleCounter(
+            'Civils',
+            civilians,
+            AppTheme.cyan,
+            Icons.groups_rounded,
+            null,
+          ),
           _roleCounter(
             'Undercover',
             undercover,
             AppTheme.coral,
+            Icons.person_search_rounded,
             () => setState(
               () => undercover = (undercover - 1).clamp(1, players - 2),
             ),
@@ -67,6 +116,7 @@ class _SetupScreenState extends State<SetupScreen> {
             'Mr. White',
             white,
             AppTheme.gold,
+            Icons.visibility_off_rounded,
             () => setState(() => white = (white - 1).clamp(0, players - 2)),
             () => setState(
               () => white = (white + 1).clamp(0, players - undercover - 1),
@@ -80,17 +130,30 @@ class _SetupScreenState extends State<SetupScreen> {
                 const [
                       'Toutes',
                       'Nourriture',
+                      'Boissons',
                       'Animaux',
+                      'Nature',
                       'Transport',
                       'Métiers',
                       'Sports',
                       'Pays et villes',
                       'Technologie',
-                      'Nature',
                       'Objets',
+                      'École et études',
                       'Culture générale',
                       'Films et séries',
-                      'Ecole et études',
+                      'Musique',
+                      'Vêtements',
+                      'Maison',
+                      'Corps et santé',
+                      'Loisirs',
+                      'Météo et temps',
+                      'Émotions et qualités',
+                      'Sciences',
+                      'Mythes et personnages',
+                      'Voyage',
+                      'Nature et jardin',
+                      'Vie quotidienne',
                     ]
                     .map(
                       (value) =>
@@ -119,11 +182,13 @@ class _SetupScreenState extends State<SetupScreen> {
           if (customWords) ...[
             TextField(
               controller: civilianController,
+              onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(labelText: 'Mot des Civils'),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: undercoverController,
+              onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
                 labelText: 'Mot des Undercover',
               ),
@@ -179,7 +244,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 borderRadius: BorderRadius.circular(18),
               ),
             ),
-            child: const Text('Continuer'),
+            child: const Text('Saisir les noms des joueurs'),
           ),
         ],
       ),
@@ -207,6 +272,7 @@ class _SetupScreenState extends State<SetupScreen> {
     String label,
     int value,
     Color color,
+    IconData icon,
     VoidCallback? minus, [
     VoidCallback? plus,
   ]) => Card(
@@ -215,12 +281,13 @@ class _SetupScreenState extends State<SetupScreen> {
       child: Row(
         children: [
           Container(
-            width: 10,
-            height: 34,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(8),
+              color: color.withValues(alpha: .12),
+              borderRadius: BorderRadius.circular(13),
             ),
+            child: Icon(icon, color: color),
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(label)),

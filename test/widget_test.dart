@@ -15,9 +15,10 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => GameService(),
-        child: const OmbreApp(),
+        child: const UndercoverApp(),
       ),
     );
-    expect(find.text('Nouvelle partie'), findsOneWidget);
+    expect(find.text('UNDERCOVER'), findsOneWidget);
+    expect(find.text('Lancer une partie'), findsOneWidget);
   });
 }

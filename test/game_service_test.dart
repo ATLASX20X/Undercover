@@ -130,4 +130,33 @@ void main() {
     expect(service.hasVictoryAfterElimination, true);
     expect(service.state.winnerTeam, 'Undercover');
   });
+
+  test('group vote immediately eliminates selected living player', () {
+    final service = GameService();
+    service.state.players
+      ..add(Player(id: 0, name: 'Alice', role: PlayerRole.civilian))
+      ..add(Player(id: 1, name: 'Sam', role: PlayerRole.undercover));
+    service.toVoting();
+
+    service.eliminateByGroupVote(1);
+
+    expect(service.state.phase.name, 'elimination');
+    expect(service.state.eliminatedId, 1);
+    expect(service.state.eliminatedRole, PlayerRole.undercover);
+    expect(service.state.players[1].isAlive, isFalse);
+    expect(service.state.players[0].isAlive, isTrue);
+  });
+
+  test('group vote rejects players who are already eliminated', () {
+    final service = GameService();
+    service.state.players
+      ..add(Player(id: 0, name: 'Alice', role: PlayerRole.civilian))
+      ..add(Player(id: 2, name: 'Lou', role: PlayerRole.civilian))
+      ..add(
+        Player(id: 1, name: 'Sam', role: PlayerRole.undercover, isAlive: false),
+      );
+    service.toVoting();
+
+    expect(() => service.eliminateByGroupVote(1), throwsStateError);
+  });
 }

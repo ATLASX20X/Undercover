@@ -9,7 +9,7 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (_) => GameService(),
-      child: const OmbreApp(),
+      child: const UndercoverApp(),
     ),
   );
 }
