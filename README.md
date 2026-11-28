@@ -59,7 +59,15 @@ open ios/Runner.xcworkspace
 - `lib/services` : distribution des roles, mots et regles
 - `lib/screens` : ecrans du jeu
 - `lib/theme` : identite visuelle
-- `assets/words.json` : 312 paires de mots dans 25 categories, hors ligne
-- `assets/app_icon.png` : icone originale Undercover, declinee pour Android et iOS
+- `assets/words.json` : base locale de paires de mots, hors ligne
+- `assets/app_icon.png` : image source modifiable pour l'illustration et l'icone de l'application
+- Les variantes Android/iOS de l'icone sont generees depuis cette image avec :
+
+```powershell
+dart run flutter_launcher_icons
+```
+
+- Les autres pictogrammes de l'interface sont des icones vectorielles Flutter (`Icons.*`), modifiables depuis les ecrans dans `lib/screens`.
 - `provider` : gestion d'etat (licence MIT)
 - `cupertino_icons` : icones iOS (licence MIT)
+- `flutter_launcher_icons` : generation des icones natives (licence MIT)

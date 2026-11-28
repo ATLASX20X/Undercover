@@ -64,6 +64,72 @@ void main() {
     }
   });
 
+  testWidgets('bottom actions clear the Android navigation inset', (
+    tester,
+  ) async {
+    const navigationInset = 48.0;
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.view.viewPadding = const FakeViewPadding(bottom: navigationInset);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetViewPadding);
+
+    Widget appWithInset(Widget home) => MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          padding: const EdgeInsets.only(bottom: navigationInset),
+          viewPadding: const EdgeInsets.only(bottom: navigationInset),
+        ),
+        child: child!,
+      ),
+      home: home,
+    );
+
+    Future<void> expectActionAboveInset(Widget app, String actionText) async {
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+      final button = find.widgetWithText(ElevatedButton, actionText);
+      final listView = find.byType(ListView);
+      for (
+        var attempt = 0;
+        attempt < 5 &&
+            button.evaluate().isEmpty &&
+            listView.evaluate().isNotEmpty;
+        attempt++
+      ) {
+        await tester.drag(listView.first, const Offset(0, -400));
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(button).bottom,
+        lessThanOrEqualTo(800 - navigationInset),
+        reason: actionText,
+      );
+      expect(tester.takeException(), isNull, reason: actionText);
+    }
+
+    for (final (phase, actionText) in [
+      (GamePhase.roleDistribution, 'Révéler mon rôle'),
+      (GamePhase.description, 'Indice donné — passer à Morgan'),
+      (GamePhase.discussion, 'Terminer la discussion et ouvrir le vote'),
+      (GamePhase.voting, 'Sélectionne un joueur'),
+      (GamePhase.elimination, 'Deviner le mot des Civils'),
+      (GamePhase.mrWhiteGuess, 'Valider ma réponse'),
+      (GamePhase.victory, 'Rejouer'),
+    ]) {
+      await expectActionAboveInset(
+        ChangeNotifierProvider.value(
+          value: _serviceFor(phase),
+          child: appWithInset(const GameFlowScreen()),
+        ),
+        actionText,
+      );
+    }
+  });
+
   testWidgets('rapidly moving between secret cards does not duplicate keys', (
     tester,
   ) async {

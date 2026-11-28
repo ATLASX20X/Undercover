@@ -33,220 +33,225 @@ class _SetupScreenState extends State<SetupScreen> {
         title: const Text('Préparer la partie'),
         centerTitle: true,
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: AppTheme.violet.withValues(alpha: .14),
-                      borderRadius: BorderRadius.circular(15),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppTheme.violet.withValues(alpha: .14),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: const Icon(
+                        Icons.folder_copy_rounded,
+                        color: AppTheme.gold,
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.folder_copy_rounded,
-                      color: AppTheme.gold,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'NOUVEAU DOSSIER',
-                          style: TextStyle(
-                            color: AppTheme.gold,
-                            letterSpacing: 1.5,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w900,
+                    const SizedBox(width: 14),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'NOUVEAU DOSSIER',
+                            style: TextStyle(
+                              color: AppTheme.gold,
+                              letterSpacing: 1.5,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 4),
-                        Text('Configurez votre enquête'),
-                      ],
+                          SizedBox(height: 4),
+                          Text('Configurez votre enquête'),
+                        ],
+                      ),
                     ),
-                  ),
-                  const Icon(Icons.chevron_right, color: AppTheme.accent),
-                ],
+                    const Icon(Icons.chevron_right, color: AppTheme.accent),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 14),
-          _section('Nombre de joueurs', '$players'),
-          Slider(
-            value: players.toDouble(),
-            min: 3,
-            max: 20,
-            divisions: 17,
-            activeColor: AppTheme.violet,
-            onChanged: (value) {
-              setState(() {
-                players = value.round();
-                if (undercover + white >= players) undercover = players - 2;
-                if (undercover < 1) undercover = 1;
-              });
-            },
-          ),
-          _roleCounter(
-            'Civils',
-            civilians,
-            AppTheme.cyan,
-            Icons.groups_rounded,
-            null,
-          ),
-          _roleCounter(
-            'Undercover',
-            undercover,
-            AppTheme.coral,
-            Icons.person_search_rounded,
-            () => setState(
-              () => undercover = (undercover - 1).clamp(1, players - 2),
+            const SizedBox(height: 14),
+            _section('Nombre de joueurs', '$players'),
+            Slider(
+              value: players.toDouble(),
+              min: 3,
+              max: 20,
+              divisions: 17,
+              activeColor: AppTheme.violet,
+              onChanged: (value) {
+                setState(() {
+                  players = value.round();
+                  if (undercover + white >= players) undercover = players - 2;
+                  if (undercover < 1) undercover = 1;
+                });
+              },
             ),
-            () => setState(
-              () => undercover = (undercover + 1).clamp(1, players - white - 1),
+            _roleCounter(
+              'Civils',
+              civilians,
+              AppTheme.cyan,
+              Icons.groups_rounded,
+              null,
             ),
-          ),
-          _roleCounter(
-            'Mr. White',
-            white,
-            AppTheme.gold,
-            Icons.visibility_off_rounded,
-            () => setState(() => white = (white - 1).clamp(0, players - 2)),
-            () => setState(
-              () => white = (white + 1).clamp(0, players - undercover - 1),
+            _roleCounter(
+              'Undercover',
+              undercover,
+              AppTheme.coral,
+              Icons.person_search_rounded,
+              () => setState(
+                () => undercover = (undercover - 1).clamp(1, players - 2),
+              ),
+              () => setState(
+                () =>
+                    undercover = (undercover + 1).clamp(1, players - white - 1),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          _section('Mot principal', category),
-          DropdownButtonFormField<String>(
-            initialValue: category,
-            items:
-                const [
-                      'Toutes',
-                      'Nourriture',
-                      'Boissons',
-                      'Animaux',
-                      'Nature',
-                      'Transport',
-                      'Métiers',
-                      'Sports',
-                      'Pays et villes',
-                      'Technologie',
-                      'Objets',
-                      'École et études',
-                      'Culture générale',
-                      'Films et séries',
-                      'Musique',
-                      'Vêtements',
-                      'Maison',
-                      'Corps et santé',
-                      'Loisirs',
-                      'Météo et temps',
-                      'Émotions et qualités',
-                      'Sciences',
-                      'Mythes et personnages',
-                      'Voyage',
-                      'Nature et jardin',
-                      'Vie quotidienne',
-                    ]
-                    .map(
-                      (value) =>
-                          DropdownMenuItem(value: value, child: Text(value)),
-                    )
-                    .toList(),
-            onChanged: (value) => setState(() => category = value!),
-          ),
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            initialValue: difficulty,
-            decoration: const InputDecoration(labelText: 'Difficulté'),
-            items: const ['Tous', 'Facile', 'Moyenne', 'Difficile']
-                .map(
-                  (value) => DropdownMenuItem(value: value, child: Text(value)),
-                )
-                .toList(),
-            onChanged: (value) => setState(() => difficulty = value!),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Mots personnalisés'),
-            value: customWords,
-            onChanged: (value) => setState(() => customWords = value),
-          ),
-          if (customWords) ...[
-            TextField(
-              controller: civilianController,
-              onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(labelText: 'Mot des Civils'),
+            _roleCounter(
+              'Mr. White',
+              white,
+              AppTheme.gold,
+              Icons.visibility_off_rounded,
+              () => setState(() => white = (white - 1).clamp(0, players - 2)),
+              () => setState(
+                () => white = (white + 1).clamp(0, players - undercover - 1),
+              ),
+            ),
+            const SizedBox(height: 16),
+            _section('Mot principal', category),
+            DropdownButtonFormField<String>(
+              initialValue: category,
+              items:
+                  const [
+                        'Toutes',
+                        'Nourriture',
+                        'Boissons',
+                        'Animaux',
+                        'Nature',
+                        'Transport',
+                        'Métiers',
+                        'Sports',
+                        'Pays et villes',
+                        'Technologie',
+                        'Objets',
+                        'École et études',
+                        'Culture générale',
+                        'Films et séries',
+                        'Musique',
+                        'Vêtements',
+                        'Maison',
+                        'Corps et santé',
+                        'Loisirs',
+                        'Météo et temps',
+                        'Émotions et qualités',
+                        'Sciences',
+                        'Mythes et personnages',
+                        'Voyage',
+                        'Nature et jardin',
+                        'Vie quotidienne',
+                      ]
+                      .map(
+                        (value) =>
+                            DropdownMenuItem(value: value, child: Text(value)),
+                      )
+                      .toList(),
+              onChanged: (value) => setState(() => category = value!),
             ),
             const SizedBox(height: 10),
-            TextField(
-              controller: undercoverController,
-              onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                labelText: 'Mot des Undercover',
+            DropdownButtonFormField<String>(
+              initialValue: difficulty,
+              decoration: const InputDecoration(labelText: 'Difficulté'),
+              items: const ['Tous', 'Facile', 'Moyenne', 'Difficile']
+                  .map(
+                    (value) =>
+                        DropdownMenuItem(value: value, child: Text(value)),
+                  )
+                  .toList(),
+              onChanged: (value) => setState(() => difficulty = value!),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Mots personnalisés'),
+              value: customWords,
+              onChanged: (value) => setState(() => customWords = value),
+            ),
+            if (customWords) ...[
+              TextField(
+                controller: civilianController,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(labelText: 'Mot des Civils'),
               ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: undercoverController,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  labelText: 'Mot des Undercover',
+                ),
+              ),
+            ],
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Mr. White gagne en étant dernier'),
+              value: mrWhiteLast,
+              onChanged: (value) => setState(() => mrWhiteLast = value),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed:
+                  !valid ||
+                      (customWords &&
+                          (civilianController.text.trim().isEmpty ||
+                              undercoverController.text.trim().isEmpty))
+                  ? null
+                  : () async {
+                      final config = GameConfig(
+                        playerCount: players,
+                        civilianCount: civilians,
+                        undercoverCount: undercover,
+                        mrWhiteCount: white,
+                        category: category,
+                        difficulty: difficulty,
+                        allowMrWhiteLastPlayer: mrWhiteLast,
+                      );
+                      final service = context.read<GameService>();
+                      service.setConfig(config);
+                      if (!mounted) return;
+                      WordPair? customPair;
+                      if (customWords) {
+                        customPair = WordPair(
+                          civilianWord: civilianController.text.trim(),
+                          undercoverWord: undercoverController.text.trim(),
+                          category: 'Personnalisée',
+                        );
+                      }
+                      if (!context.mounted) return;
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              PlayerNamesScreen(customPair: customPair),
+                        ),
+                      );
+                    },
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                backgroundColor: AppTheme.violet,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
+              ),
+              child: const Text('Saisir les noms des joueurs'),
             ),
           ],
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Mr. White gagne en étant dernier'),
-            value: mrWhiteLast,
-            onChanged: (value) => setState(() => mrWhiteLast = value),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed:
-                !valid ||
-                    (customWords &&
-                        (civilianController.text.trim().isEmpty ||
-                            undercoverController.text.trim().isEmpty))
-                ? null
-                : () async {
-                    final config = GameConfig(
-                      playerCount: players,
-                      civilianCount: civilians,
-                      undercoverCount: undercover,
-                      mrWhiteCount: white,
-                      category: category,
-                      difficulty: difficulty,
-                      allowMrWhiteLastPlayer: mrWhiteLast,
-                    );
-                    final service = context.read<GameService>();
-                    service.setConfig(config);
-                    if (!mounted) return;
-                    WordPair? customPair;
-                    if (customWords) {
-                      customPair = WordPair(
-                        civilianWord: civilianController.text.trim(),
-                        undercoverWord: undercoverController.text.trim(),
-                        category: 'Personnalisée',
-                      );
-                    }
-                    if (!context.mounted) return;
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            PlayerNamesScreen(customPair: customPair),
-                      ),
-                    );
-                  },
-            style: ElevatedButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-              backgroundColor: AppTheme.violet,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
-            ),
-            child: const Text('Saisir les noms des joueurs'),
-          ),
-        ],
+        ),
       ),
     );
   }
