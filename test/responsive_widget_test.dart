@@ -120,6 +120,45 @@ void main() {
     expect(find.text('Mr. White'), findsOneWidget);
   });
 
+  testWidgets('the final tie has a draw result', (tester) async {
+    final service = _serviceFor(GamePhase.victory)
+      ..state.winnerTeam = 'Égalité';
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: service,
+        child: const MaterialApp(home: GameFlowScreen()),
+      ),
+    );
+
+    expect(find.text('Match nul'), findsOneWidget);
+    expect(find.text('Aucun camp ne l’emporte'), findsOneWidget);
+  });
+
+  testWidgets('two opposing players go to the final decision, not a vote', (
+    tester,
+  ) async {
+    final service = _serviceFor(GamePhase.discussion);
+    service.state.players[2].isAlive = false;
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: service,
+        child: const MaterialApp(home: GameFlowScreen()),
+      ),
+    );
+
+    expect(
+      find.text('Terminer la discussion et passer à la décision finale'),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.text('Terminer la discussion et passer à la décision finale'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Match nul'), findsOneWidget);
+    expect(find.text('Vote du groupe'), findsNothing);
+  });
+
   testWidgets('bottom actions clear the Android navigation inset', (
     tester,
   ) async {

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:undercover/models/game_config.dart';
+import 'package:undercover/models/game_state.dart';
 import 'package:undercover/models/player.dart';
 import 'package:undercover/models/word_pair.dart';
 import 'package:undercover/services/game_service.dart';
@@ -200,11 +201,109 @@ void main() {
     },
   );
 
+  test('the last civilian and undercover result in a draw, not a vote', () {
+    final service = GameService();
+    service.state.players
+      ..add(Player(id: 0, name: 'Civil', role: PlayerRole.civilian))
+      ..add(Player(id: 1, name: 'Undercover', role: PlayerRole.undercover));
+
+    service.toVoting();
+
+    expect(service.state.phase, GamePhase.victory);
+    expect(service.state.winnerTeam, 'Égalité');
+  });
+
+  test('a final Mr White versus civilian guess decides the winner', () {
+    final service = GameService();
+    service.wordPair = const WordPair(
+      civilianWord: 'Chat',
+      undercoverWord: 'Chien',
+      category: 'Animaux',
+    );
+    service.state.players
+      ..add(Player(id: 0, name: 'Civil', role: PlayerRole.civilian))
+      ..add(Player(id: 1, name: 'White', role: PlayerRole.mrWhite));
+
+    service.toVoting();
+    expect(service.state.phase, GamePhase.mrWhiteGuess);
+    expect(service.isFinalMrWhiteGuess, true);
+    expect(service.abandonWhiteGuess, throwsStateError);
+
+    service.submitWhiteGuess('Chien');
+
+    expect(service.state.phase, GamePhase.victory);
+    expect(service.state.winnerTeam, 'Civils');
+  });
+
+  test('Mr White wins the final duel by guessing correctly', () {
+    final service = GameService();
+    service.wordPair = const WordPair(
+      civilianWord: 'Chat',
+      undercoverWord: 'Chien',
+      category: 'Animaux',
+    );
+    service.state.players
+      ..add(Player(id: 0, name: 'Undercover', role: PlayerRole.undercover))
+      ..add(Player(id: 1, name: 'White', role: PlayerRole.mrWhite));
+
+    service.continueAfterElimination();
+    expect(service.state.phase, GamePhase.mrWhiteGuess);
+
+    service.submitWhiteGuess('chat');
+
+    expect(service.state.phase, GamePhase.victory);
+    expect(service.state.winnerTeam, 'Mr. White');
+  });
+
+  test('the undercover wins if Mr White misses their final word', () {
+    final service = GameService();
+    service.wordPair = const WordPair(
+      civilianWord: 'Chat',
+      undercoverWord: 'Chien',
+      category: 'Animaux',
+    );
+    service.state.players
+      ..add(Player(id: 0, name: 'Undercover', role: PlayerRole.undercover))
+      ..add(Player(id: 1, name: 'White', role: PlayerRole.mrWhite));
+
+    service.continueAfterElimination();
+    service.submitWhiteGuess('Oiseau');
+
+    expect(service.state.phase, GamePhase.victory);
+    expect(service.state.winnerTeam, 'Undercover');
+  });
+
+  test('an eliminated Mr White does not block the remaining camp victory', () {
+    final service = GameService();
+    service.state.players
+      ..add(Player(id: 0, name: 'Civil', role: PlayerRole.civilian))
+      ..add(
+        Player(
+          id: 1,
+          name: 'Undercover',
+          role: PlayerRole.undercover,
+          isAlive: false,
+        ),
+      )
+      ..add(
+        Player(
+          id: 2,
+          name: 'White',
+          role: PlayerRole.mrWhite,
+          isAlive: false,
+        ),
+      );
+
+    expect(service.hasVictoryAfterElimination, true);
+    expect(service.state.winnerTeam, 'Civils');
+  });
+
   test('group vote immediately eliminates selected living player', () {
     final service = GameService();
     service.state.players
       ..add(Player(id: 0, name: 'Alice', role: PlayerRole.civilian))
-      ..add(Player(id: 1, name: 'Sam', role: PlayerRole.undercover));
+      ..add(Player(id: 1, name: 'Sam', role: PlayerRole.undercover))
+      ..add(Player(id: 2, name: 'Lou', role: PlayerRole.civilian));
     service.toVoting();
 
     service.eliminateByGroupVote(1);
@@ -221,6 +320,7 @@ void main() {
     service.state.players
       ..add(Player(id: 0, name: 'Alice', role: PlayerRole.civilian))
       ..add(Player(id: 2, name: 'Lou', role: PlayerRole.civilian))
+      ..add(Player(id: 3, name: 'Mina', role: PlayerRole.undercover))
       ..add(
         Player(id: 1, name: 'Sam', role: PlayerRole.undercover, isAlive: false),
       );

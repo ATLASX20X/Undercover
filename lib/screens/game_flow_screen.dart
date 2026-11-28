@@ -418,7 +418,11 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                     borderRadius: BorderRadius.circular(18),
                   ),
                 ),
-                child: const Text('Terminer la discussion et ouvrir le vote'),
+                child: Text(
+                  alive.length == 2
+                      ? 'Terminer la discussion et passer à la décision finale'
+                      : 'Terminer la discussion et ouvrir le vote',
+                ),
               ),
             ],
           ),
@@ -706,6 +710,13 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
               ),
+              if (service.isFinalMrWhiteGuess) ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'S’il trouve, Mr. White gagne. Sinon, le dernier joueur gagne.',
+                  textAlign: TextAlign.center,
+                ),
+              ],
               const SizedBox(height: 22),
               TextField(
                 controller: _guessController,
@@ -725,12 +736,11 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                 ),
                 child: const Text('Valider ma réponse'),
               ),
-              TextButton(
-                onPressed: () {
-                  service.abandonWhiteGuess();
-                },
-                child: const Text('Ne pas deviner et reprendre la partie'),
-              ),
+              if (!service.isFinalMrWhiteGuess)
+                TextButton(
+                  onPressed: service.abandonWhiteGuess,
+                  child: const Text('Ne pas deviner et reprendre la partie'),
+                ),
             ],
           ),
         ),
@@ -740,6 +750,7 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
 
   Widget _victory(BuildContext context, GameService service) {
     final winner = service.state.winnerTeam ?? 'Civils';
+    final isDraw = winner == 'Égalité';
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -766,12 +777,12 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                'Victoire',
+                isDraw ? 'Match nul' : 'Victoire',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               Text(
-                winner,
+                isDraw ? 'Aucun camp ne l’emporte' : winner,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineLarge,
               ),

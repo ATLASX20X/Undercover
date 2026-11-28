@@ -26,6 +26,17 @@ class GameService extends ChangeNotifier {
 
   int get revealedIndex => _revealedIndex;
   int get aliveCount => state.players.where((p) => p.isAlive).length;
+  bool get isFinalMrWhiteGuess {
+    final alive = state.players.where((player) => player.isAlive).toList();
+    return alive.length == 2 &&
+        alive.any((player) => player.role == PlayerRole.mrWhite) &&
+        alive.any(
+          (player) =>
+              player.role == PlayerRole.civilian ||
+              player.role == PlayerRole.undercover,
+        );
+  }
+
   List<Player> get descriptionPlayers {
     final playersById = {for (final player in state.players) player.id: player};
     return state.descriptionOrder
@@ -126,7 +137,13 @@ class GameService extends ChangeNotifier {
     if (aliveCount < 2) {
       throw StateError('Il faut au moins deux joueurs vivants pour voter.');
     }
-    state.phase = GamePhase.voting;
+    if (isFinalMrWhiteGuess) {
+      state.phase = GamePhase.mrWhiteGuess;
+    } else if (hasVictoryAfterElimination) {
+      state.phase = GamePhase.victory;
+    } else {
+      state.phase = GamePhase.voting;
+    }
     notifyListeners();
   }
 
@@ -155,6 +172,17 @@ class GameService extends ChangeNotifier {
   }
 
   bool get hasVictoryAfterElimination {
+    state.winnerTeam = null;
+    if (isFinalMrWhiteGuess) return false;
+
+    final alive = state.players.where((p) => p.isAlive).toList();
+    if (alive.length == 2 &&
+        alive.any((p) => p.role == PlayerRole.civilian) &&
+        alive.any((p) => p.role == PlayerRole.undercover)) {
+      state.winnerTeam = 'Égalité';
+      return true;
+    }
+
     final civs = state.players
         .where((p) => p.isAlive && p.role == PlayerRole.civilian)
         .length;
@@ -162,7 +190,6 @@ class GameService extends ChangeNotifier {
         .where((p) => p.isAlive && p.role == PlayerRole.undercover)
         .length;
 
-    state.winnerTeam = null;
     if (undercovers == 0 && civs > 0) {
       state.winnerTeam = 'Civils';
       return true;
@@ -187,6 +214,11 @@ class GameService extends ChangeNotifier {
   }
 
   void abandonWhiteGuess() {
+    if (isFinalMrWhiteGuess) {
+      throw StateError(
+        'La décision finale de Mr White ne peut pas être ignorée.',
+      );
+    }
     if (hasVictoryAfterElimination) {
       state.phase = GamePhase.victory;
     } else {
@@ -196,7 +228,9 @@ class GameService extends ChangeNotifier {
   }
 
   void continueAfterElimination() {
-    if (hasVictoryAfterElimination) {
+    if (isFinalMrWhiteGuess) {
+      state.phase = GamePhase.mrWhiteGuess;
+    } else if (hasVictoryAfterElimination) {
       state.phase = GamePhase.victory;
     } else {
       _startNextRound();
@@ -213,6 +247,19 @@ class GameService extends ChangeNotifier {
     final correct =
         guess.trim().toLowerCase() ==
         wordPair!.civilianWord.trim().toLowerCase();
+    if (isFinalMrWhiteGuess) {
+      final opponent = state.players.singleWhere(
+        (player) => player.isAlive && player.role != PlayerRole.mrWhite,
+      );
+      state.winnerTeam = correct
+          ? 'Mr. White'
+          : opponent.role == PlayerRole.civilian
+          ? 'Civils'
+          : 'Undercover';
+      state.phase = GamePhase.victory;
+      notifyListeners();
+      return;
+    }
     if (correct) {
       state.winnerTeam = 'Mr. White';
     } else if (hasVictoryAfterElimination) {
