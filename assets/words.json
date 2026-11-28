@@ -1,0 +1,14 @@
+[
+  {"civilianWord":"Chocolat","undercoverWord":"Bonbon","category":"Nourriture","difficulty":"Facile"},
+  {"civilianWord":"Chat","undercoverWord":"Chien","category":"Animaux","difficulty":"Facile"},
+  {"civilianWord":"Avion","undercoverWord":"Fusée","category":"Transport","difficulty":"Moyenne"},
+  {"civilianWord":"Médecin","undercoverWord":"Infirmier","category":"Métiers","difficulty":"Moyenne"},
+  {"civilianWord":"Football","undercoverWord":"Rugby","category":"Sports","difficulty":"Moyenne"},
+  {"civilianWord":"Paris","undercoverWord":"Londres","category":"Pays et villes","difficulty":"Moyenne"},
+  {"civilianWord":"Smartphone","undercoverWord":"Tablette","category":"Technologie","difficulty":"Facile"},
+  {"civilianWord":"Plage","undercoverWord":"Piscine","category":"Nature","difficulty":"Facile"},
+  {"civilianWord":"Roman","undercoverWord":"Nouvelle","category":"Culture générale","difficulty":"Difficile"},
+  {"civilianWord":"Cinéma","undercoverWord":"Théâtre","category":"Films et séries","difficulty":"Moyenne"},
+  {"civilianWord":"Tableau","undercoverWord":"Affiche","category":"Objets","difficulty":"Difficile"},
+  {"civilianWord":"Lycee","undercoverWord":"Université","category":"Ecole et études","difficulty":"Moyenne"}
+]
