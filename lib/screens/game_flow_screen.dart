@@ -52,6 +52,7 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
     final index = service.revealedIndex;
     if (index >= service.state.players.length) return const SizedBox();
     final player = service.state.players[index];
+    final isMrWhite = player.role == PlayerRole.mrWhite;
     return Scaffold(
       appBar: AppBar(
         leading: const Icon(Icons.folder_special_rounded, color: AppTheme.gold),
@@ -107,7 +108,11 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(28),
                             gradient: LinearGradient(
-                              colors: _roleColors(player.role),
+                              colors: _roleColors(
+                                isMrWhite
+                                    ? PlayerRole.mrWhite
+                                    : PlayerRole.civilian,
+                              ),
                             ),
                           ),
                           child: Column(
@@ -121,25 +126,30 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
-                                  _roleIcon(player.role),
+                                  isMrWhite
+                                      ? _roleIcon(PlayerRole.mrWhite)
+                                      : Icons.chat_bubble_outline_rounded,
                                   size: 32,
                                   color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(height: 14),
-                              Text(
-                                player.roleLabel,
-                                style: const TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w900,
+                              if (isMrWhite) ...[
+                                const SizedBox(height: 14),
+                                Text(
+                                  player.roleLabel,
+                                  style: const TextStyle(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.w900,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                player.secretWord ?? 'Aucun mot secret',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(fontSize: 20),
-                              ),
+                              ] else ...[
+                                const SizedBox(height: 14),
+                                Text(
+                                  player.secretWord ?? '',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(fontSize: 20),
+                                ),
+                              ],
                             ],
                           ),
                         )

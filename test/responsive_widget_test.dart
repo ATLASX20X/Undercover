@@ -64,6 +64,62 @@ void main() {
     }
   });
 
+  testWidgets('role distribution hides civilian and undercover roles', (
+    tester,
+  ) async {
+    final service = _serviceFor(GamePhase.roleDistribution);
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: service,
+        child: const MaterialApp(home: GameFlowScreen()),
+      ),
+    );
+
+    Future<void> revealAndCheck({
+      required String expectedText,
+      required bool isMrWhite,
+    }) async {
+      await tester.tap(find.text('Révéler mon rôle'));
+      await tester.pumpAndSettle();
+      expect(find.text(expectedText), findsOneWidget);
+      expect(find.text('Civil'), findsNothing);
+      expect(find.text('Undercover'), findsNothing);
+      expect(find.text('Mr. White'), isMrWhite ? findsOneWidget : findsNothing);
+    }
+
+    await revealAndCheck(expectedText: 'Chocolat', isMrWhite: false);
+    await tester.tap(find.text('Masquer ma carte et passer au joueur suivant'));
+    await tester.pumpAndSettle();
+    await revealAndCheck(expectedText: 'Bonbon', isMrWhite: false);
+    await tester.tap(find.text('Masquer ma carte et passer au joueur suivant'));
+    await tester.pumpAndSettle();
+    await revealAndCheck(expectedText: 'Mr. White', isMrWhite: true);
+    expect(find.text('Aucun mot secret'), findsNothing);
+  });
+
+  testWidgets('roles are revealed after elimination and at game end', (
+    tester,
+  ) async {
+    final service = _serviceFor(GamePhase.elimination);
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: service,
+        child: const MaterialApp(home: GameFlowScreen()),
+      ),
+    );
+    expect(find.text('Mr. White'), findsOneWidget);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: _serviceFor(GamePhase.victory),
+        child: const MaterialApp(home: GameFlowScreen()),
+      ),
+    );
+    expect(find.text('Civil'), findsOneWidget);
+    expect(find.text('Undercover'), findsOneWidget);
+    expect(find.text('Mr. White'), findsOneWidget);
+  });
+
   testWidgets('bottom actions clear the Android navigation inset', (
     tester,
   ) async {
