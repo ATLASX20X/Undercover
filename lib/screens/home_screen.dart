@@ -145,7 +145,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                     ),
                     Text(
-                      'BLUFF  •  DÉDUCTION  •  SUSPENSE',
+                      'Par Thibaut (ou pas...?)',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         letterSpacing: 1.4,
