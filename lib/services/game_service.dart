@@ -9,8 +9,9 @@ import '../models/word_pair.dart';
 import 'word_service.dart';
 
 class GameService extends ChangeNotifier {
-  GameService();
+  GameService({Random? random}) : _random = random ?? Random();
 
+  final Random _random;
   final WordService wordService = WordService();
   GameConfig config = const GameConfig(
     playerCount: 6,
@@ -25,6 +26,14 @@ class GameService extends ChangeNotifier {
 
   int get revealedIndex => _revealedIndex;
   int get aliveCount => state.players.where((p) => p.isAlive).length;
+  List<Player> get descriptionPlayers {
+    final playersById = {for (final player in state.players) player.id: player};
+    return state.descriptionOrder
+        .map((id) => playersById[id])
+        .whereType<Player>()
+        .where((player) => player.isAlive)
+        .toList();
+  }
 
   void setConfig(GameConfig value) {
     config = value;
@@ -42,7 +51,6 @@ class GameService extends ChangeNotifier {
   }
 
   Future<void> startGame({WordPair? customPair}) async {
-    final random = Random();
     wordPair =
         customPair ??
         await wordService.randomPair(
@@ -55,7 +63,7 @@ class GameService extends ChangeNotifier {
       ...List.filled(config.civilianCount, PlayerRole.civilian),
       ...List.filled(config.undercoverCount, PlayerRole.undercover),
       ...List.filled(config.mrWhiteCount, PlayerRole.mrWhite),
-    ]..shuffle(random);
+    ]..shuffle(_random);
 
     for (var i = 0; i < config.playerCount; i++) {
       final role = roles[i];
@@ -69,9 +77,9 @@ class GameService extends ChangeNotifier {
       );
     }
 
+    _prepareDescriptionOrder(firstRound: true);
     state.phase = GamePhase.roleDistribution;
     state.currentRound = 1;
-    state.currentPlayerIndex = 0;
     state.descriptionIndex = 0;
     state.eliminationCount = 0;
     state.eliminatedPlayers.clear();
@@ -87,6 +95,7 @@ class GameService extends ChangeNotifier {
   void resetToHome() {
     state.phase = GamePhase.setup;
     state.players.clear();
+    state.descriptionOrder.clear();
     wordPair = null;
     _revealedIndex = 0;
     notifyListeners();
@@ -102,7 +111,7 @@ class GameService extends ChangeNotifier {
   }
 
   void nextDescriptionPlayer() {
-    final alive = state.players.where((p) => p.isAlive).toList();
+    final alive = descriptionPlayers;
     if (alive.isEmpty) return;
     state.descriptionIndex++;
     if (state.descriptionIndex >= alive.length) {
@@ -152,15 +161,13 @@ class GameService extends ChangeNotifier {
     final undercovers = state.players
         .where((p) => p.isAlive && p.role == PlayerRole.undercover)
         .length;
-    final whites = state.players
-        .where((p) => p.isAlive && p.role == PlayerRole.mrWhite)
-        .length;
 
-    if (undercovers == 0 && whites == 0) {
+    state.winnerTeam = null;
+    if (undercovers == 0 && civs > 0) {
       state.winnerTeam = 'Civils';
       return true;
     }
-    if (undercovers >= civs) {
+    if (civs == 0 && undercovers > 0) {
       state.winnerTeam = 'Undercover';
       return true;
     }
@@ -183,9 +190,7 @@ class GameService extends ChangeNotifier {
     if (hasVictoryAfterElimination) {
       state.phase = GamePhase.victory;
     } else {
-      state.currentRound++;
-      state.descriptionIndex = 0;
-      state.phase = GamePhase.description;
+      _startNextRound();
     }
     notifyListeners();
   }
@@ -194,11 +199,7 @@ class GameService extends ChangeNotifier {
     if (hasVictoryAfterElimination) {
       state.phase = GamePhase.victory;
     } else {
-      state.currentRound++;
-      state.descriptionIndex = 0;
-      final firstAlive = state.players.where((p) => p.isAlive).first;
-      state.currentPlayerIndex = firstAlive.id;
-      state.phase = GamePhase.description;
+      _startNextRound();
     }
     notifyListeners();
   }
@@ -217,15 +218,39 @@ class GameService extends ChangeNotifier {
     } else if (hasVictoryAfterElimination) {
       // hasVictoryAfterElimination already selected a team.
     } else {
-      state.phase = GamePhase.description;
-      state.currentRound++;
-      state.descriptionIndex = 0;
-      final firstAlive = state.players.where((p) => p.isAlive).first;
-      state.currentPlayerIndex = firstAlive.id;
+      _startNextRound();
       notifyListeners();
       return;
     }
     state.phase = GamePhase.victory;
     notifyListeners();
+  }
+
+  void _startNextRound() {
+    state.currentRound++;
+    _prepareDescriptionOrder();
+    state.descriptionIndex = 0;
+    state.phase = GamePhase.description;
+  }
+
+  void _prepareDescriptionOrder({bool firstRound = false}) {
+    final order = state.players.where((player) => player.isAlive).toList();
+    if (firstRound) {
+      final firstCandidates =
+          order.where((player) => player.role != PlayerRole.mrWhite).toList()
+            ..shuffle(_random);
+      final firstPlayer = firstCandidates.first;
+      order.remove(firstPlayer);
+      order.shuffle(_random);
+      order.insert(0, firstPlayer);
+    } else {
+      order.shuffle(_random);
+    }
+    state.descriptionOrder
+      ..clear()
+      ..addAll(order.map((player) => player.id));
+    if (order.isNotEmpty) {
+      state.currentPlayerIndex = order.first.id;
+    }
   }
 }

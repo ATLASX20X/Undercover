@@ -230,7 +230,7 @@ class _GameFlowScreenState extends State<GameFlowScreen> {
   };
 
   Widget _description(BuildContext context, GameService service) {
-    final alive = service.state.players.where((p) => p.isAlive).toList();
+    final alive = service.descriptionPlayers;
     final current = alive.isEmpty
         ? null
         : alive[service.state.descriptionIndex.clamp(0, alive.length - 1)];

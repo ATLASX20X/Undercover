@@ -1,4 +1,4 @@
-name: ombre_des_mots
+name: undercover
 description: "Undercover - jeu mobile local de bluff et de deduction"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.

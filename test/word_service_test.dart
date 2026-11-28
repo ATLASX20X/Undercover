@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ombre_des_mots/services/word_service.dart';
+import 'package:undercover/services/word_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

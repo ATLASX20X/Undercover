@@ -7,8 +7,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:ombre_des_mots/app.dart';
-import 'package:ombre_des_mots/services/game_service.dart';
+import 'package:undercover/app.dart';
+import 'package:undercover/services/game_service.dart';
 
 void main() {
   testWidgets('Home screen renders', (WidgetTester tester) async {

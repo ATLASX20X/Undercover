@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ombre_des_mots/models/game_state.dart';
-import 'package:ombre_des_mots/models/player.dart';
-import 'package:ombre_des_mots/models/word_pair.dart';
-import 'package:ombre_des_mots/screens/game_flow_screen.dart';
-import 'package:ombre_des_mots/screens/home_screen.dart';
-import 'package:ombre_des_mots/screens/setup_screen.dart';
-import 'package:ombre_des_mots/services/game_service.dart';
+import 'package:undercover/models/game_state.dart';
+import 'package:undercover/models/player.dart';
+import 'package:undercover/models/word_pair.dart';
+import 'package:undercover/screens/game_flow_screen.dart';
+import 'package:undercover/screens/home_screen.dart';
+import 'package:undercover/screens/setup_screen.dart';
+import 'package:undercover/services/game_service.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -171,6 +171,7 @@ GameService _serviceFor(GamePhase phase) {
     ..phase = phase
     ..winnerTeam = 'Civils'
     ..eliminatedId = 2
+    ..descriptionOrder.addAll([0, 1, 2])
     ..players.addAll([
       Player(
         id: 0,

@@ -23,6 +23,7 @@ class GameState {
   PlayerRole? eliminatedRole;
   int? eliminatedId;
   String? winnerTeam;
+  final List<int> descriptionOrder = [];
   final List<Player> players = [];
   final List<int> eliminatedPlayers = [];
 }

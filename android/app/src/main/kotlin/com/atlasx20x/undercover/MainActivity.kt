@@ -1,4 +1,4 @@
-package com.example.ombre_des_mots
+package com.atlasx20x.undercover
 
 import io.flutter.embedding.android.FlutterActivity
 
